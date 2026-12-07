@@ -17,6 +17,7 @@ class socket2daq:
 		self.connect()
 		try:
 			self.t = Thread(target=self.RX_thread)
+			self.t.daemon = True # thread dies with the program
 			self.t.start()
 		except:
 			self.error = True
